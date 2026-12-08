@@ -38,6 +38,7 @@ void main() {
   Future<void> pumpApp(WidgetTester tester) async {
     await DatabaseHelper.resetForTesting();
     final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('privacy_policy_accepted', true);
     await prefs.setBool('onboarding_done', true);
     await prefs.setBool('plan_selector_opened', true);
     await prefs.setBool('detailed_recording', false);

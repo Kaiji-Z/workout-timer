@@ -25,9 +25,10 @@ void main() {
   });
 
   setUp(() async {
-    // 独立内存库 + 跳过首启引导，保证冒烟确定性。
+    // 独立内存库 + 跳过首启门禁（隐私同意、引导），保证冒烟确定性。
     await DatabaseHelper.resetForTesting();
     final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('privacy_policy_accepted', true);
     await prefs.setBool('onboarding_done', true);
     await prefs.setBool('plan_selector_opened', true);
   });
@@ -58,6 +59,27 @@ void main() {
 
   testWidgets('App launches and shows timer screen', (tester) async {
     await pumpApp(tester);
+    expect(find.byType(TimerScreen), findsOneWidget);
+  });
+
+  testWidgets('首次启动：隐私政策弹窗 → 同意 → 进入计时页', (tester) async {
+    // 回到「从未同意」的新装状态。
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('privacy_policy_accepted');
+    await pumpApp(tester);
+
+    expect(find.byKey(const Key('privacy-consent-agree')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('privacy-consent-agree')));
+    await pumpFrames(tester);
+
+    expect(find.byKey(const Key('privacy-consent-agree')), findsNothing);
+    expect(
+      (await SharedPreferences.getInstance()).getBool(
+        'privacy_policy_accepted',
+      ),
+      isTrue,
+    );
     expect(find.byType(TimerScreen), findsOneWidget);
   });
 

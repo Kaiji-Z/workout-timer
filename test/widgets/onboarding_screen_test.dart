@@ -16,6 +16,8 @@ import 'package:workout_timer/services/database_helper.dart';
 import 'package:workout_timer/theme/theme_provider.dart';
 
 /// 首次启动三页轮播引导：未完成时首启显示；跳过或完成都要置位标记。
+/// 隐私政策同意是引导页之前的首启门禁（见 privacy_consent_test），
+/// 本文件的引导页用例一律预置「已同意」。
 void main() {
   setUpAll(() async {
     sqfliteFfiInit();
@@ -79,7 +81,14 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
   }
 
+  /// 引导页之前必须先同意隐私政策。
+  Future<void> acceptPrivacyPolicy() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('privacy_policy_accepted', true);
+  }
+
   testWidgets('首启未完成引导时自动弹出引导页', (tester) async {
+    await acceptPrivacyPolicy();
     await pumpApp(tester);
 
     expect(find.byType(OnboardingScreen), findsOneWidget);
@@ -87,6 +96,7 @@ void main() {
 
   testWidgets('已完成引导后不再弹出', (tester) async {
     final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('privacy_policy_accepted', true);
     await prefs.setBool('onboarding_done', true);
     await pumpApp(tester);
 
@@ -112,6 +122,7 @@ void main() {
   });
 
   testWidgets('跳过后标记完成并关闭引导', (tester) async {
+    await acceptPrivacyPolicy();
     await pumpApp(tester);
     expect(find.byType(OnboardingScreen), findsOneWidget);
 
