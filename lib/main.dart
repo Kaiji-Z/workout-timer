@@ -71,13 +71,14 @@ void main() async {
   syncRootLocale();
   localeProvider.addListener(syncRootLocale);
 
-  // Skip notification initialization on web
+  // Initialize notifications (channel setup only). 权限不在这里申请：
+  // 商店要求在用户触发对应功能时申请，通知权限在点「开始运动」时申请
+  // （TrainingProvider.requestNotificationPermission）。
   if (!kIsWeb) {
     final notificationService = NotificationService();
 
     try {
       await notificationService.initialize();
-      await notificationService.requestPermissions();
     } catch (e) {
       debugPrint('Failed to initialize notifications: $e');
       // Continue without notifications - app can still function

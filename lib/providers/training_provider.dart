@@ -121,6 +121,18 @@ class TrainingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 申请通知权限（休息结束提醒、空闲提醒都依赖通知）。
+  ///
+  /// 只在用户点「开始运动」时调用：应用商店要求权限在用户触发对应功能时
+  /// 申请，不得在启动阶段申请。用户拒绝或申请出错都不影响训练。
+  Future<void> requestNotificationPermission() async {
+    try {
+      await _notificationService?.requestPermissions();
+    } catch (e) {
+      debugPrint('Failed to request notification permission: $e');
+    }
+  }
+
   /// 开始运动
   void startExercise() {
     if (_state != TrainingState.idle && _state != TrainingState.completed) {

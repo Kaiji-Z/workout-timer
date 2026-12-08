@@ -114,9 +114,7 @@ class _TrainingWidgetState extends State<TrainingWidget>
               _buildHeader(theme, planProvider, progressProvider),
 
               // 极简进度行（计划模式下显示；完成态由奖牌收尾，进度行退场）
-              if (_isPlanMode &&
-                  _selectedPlan != null &&
-                  !training.isCompleted)
+              if (_isPlanMode && _selectedPlan != null && !training.isCompleted)
                 buildTrainingCompactProgress(
                   context,
                   progressProvider: progressProvider,
@@ -445,6 +443,26 @@ class _TrainingWidgetState extends State<TrainingWidget>
     );
   }
 
+  /// 开始运动。先申请通知权限——权限必须在用户触发对应功能时申请
+  /// （应用商店上架要求），所以放在这里而不是启动阶段；拒绝或出错都照常开始。
+  Future<void> _startExercise(
+    BuildContext context,
+    TrainingProvider training,
+    TrainingProgressProvider progressProvider,
+  ) async {
+    await training.requestNotificationPermission();
+    // 系统权限弹窗期间页面可能已被销毁。
+    if (!context.mounted) return;
+
+    training.startExercise();
+    final selectedPlan = _selectedPlan;
+    if (_isPlanMode &&
+        selectedPlan != null &&
+        progressProvider.startTime == null) {
+      progressProvider.startPlan(selectedPlan);
+    }
+  }
+
   /// 根据状态构建按钮
   Widget _buildButtonsForState(
     BuildContext context,
@@ -466,15 +484,8 @@ class _TrainingWidgetState extends State<TrainingWidget>
           PrimaryActionButton(
             label: context.l10n.trainingStartExercise,
             icon: Icons.play_arrow_rounded,
-            onPressed: () {
-              training.startExercise();
-              final selectedPlan = _selectedPlan;
-              if (_isPlanMode &&
-                  selectedPlan != null &&
-                  progressProvider.startTime == null) {
-                progressProvider.startPlan(selectedPlan);
-              }
-            },
+            onPressed: () =>
+                _startExercise(context, training, progressProvider),
           ),
         ],
       );
@@ -775,7 +786,9 @@ class _TrainingWidgetState extends State<TrainingWidget>
                       ),
                     ),
                     title: Text(plan.name),
-                    subtitle: Text(localizedMuscleList(context, plan.targetMuscles)),
+                    subtitle: Text(
+                      localizedMuscleList(context, plan.targetMuscles),
+                    ),
                     trailing: Text(
                       context.l10n.trainingPlanSummary(
                         plan.exerciseCount,
