@@ -792,47 +792,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivacyDataStorageBody =>
-      'All workout data is stored locally on your device (SQLite database) and is never uploaded to any server. Uninstalling the app permanently deletes all data.';
+      'All workout records, custom plans, schedules, and settings are stored locally on your device (SQLite database and local preferences) and are never uploaded to any server. Clearing app data or uninstalling permanently deletes all local data.';
 
   @override
   String get settingsPrivacyPermissions => 'Device Permissions';
 
   @override
   String get settingsPrivacyPermNotifications =>
-      '• Notifications: end-of-timer reminder';
+      '• Notifications (POST_NOTIFICATIONS): rest-end and idle reminders; requested only when you tap Start Exercise, and denying does not affect basic timing';
 
   @override
   String get settingsPrivacyPermVibration =>
-      '• Vibration: end-of-timer vibration reminder';
+      '• Vibration (VIBRATE): vibration alert when a rest countdown ends';
 
   @override
   String get settingsPrivacyPermForegroundService =>
-      '• Foreground service: keep timing in the background';
+      '• Foreground service (FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE): keep accurate timing while locked or in the background';
 
   @override
   String get settingsPrivacyPermNetwork =>
-      '• Network: only to download open-source fitness images (CC0)';
+      '• Network (INTERNET): only to load open-source exercise illustrations (CC0) on demand; core features work completely offline';
+
+  @override
+  String get settingsPrivacyPermBoot =>
+      '• Boot completed (RECEIVE_BOOT_COMPLETED): restore timer notification channels after a device reboot, never used for silent background wakeups';
 
   @override
   String get settingsPrivacyPermBatteryExempt =>
-      '• Battery optimization exemption: prevent the timer from being interrupted by the system';
+      '• Battery optimization exemption (REQUEST_IGNORE_BATTERY_OPTIMIZATIONS): optionally triggered by you in Settings to prevent system power savers from stopping the timer';
 
   @override
   String get settingsPrivacyThirdParty => 'Third-Party Services';
 
   @override
   String get settingsPrivacyThirdPartyBody =>
-      'This app does not integrate any third-party analytics, advertising, or tracking SDKs.';
+      'This app does not integrate any third-party analytics, advertising, push, or tracking SDKs. All bundled open-source libraries run locally and never report personal data.';
 
   @override
   String get settingsPrivacyFullPolicy =>
-      'Full privacy policy:\nhttps://kaiji-z.github.io/workout-timer/';
+      'Online full privacy policy:\nhttps://kaiji-z.github.io/workout-timer/privacy-policy.html';
 
   @override
   String get settingsPrivacyLinkCopied => 'Privacy policy link copied';
 
   @override
   String get settingsCopyLink => 'Copy Link';
+
+  @override
+  String get privacyPolicyEffectiveDate =>
+      'Effective Date: December 9, 2026 · Version: v1.2';
+
+  @override
+  String get privacyPolicyDataCollection => 'Data Collection';
+
+  @override
+  String get privacyPolicyDataCollectionBody =>
+      'Workout Timer does not collect any personal information and requires no account. We never collect names, phone numbers, emails, device identifiers (IMEI/MAC/OAID/advertising IDs), location, or behavioral analytics.';
+
+  @override
+  String get privacyPolicyChildren => 'Children\'s Privacy';
+
+  @override
+  String get privacyPolicyChildrenBody =>
+      'Workout Timer is suitable for all ages. We do not collect personal information from any user, including children and minors.';
+
+  @override
+  String get privacyPolicyExport => 'Data Export';
+
+  @override
+  String get privacyPolicyExportBody =>
+      'You can export all workout data as JSON anytime via Settings → Export Data, or export Markdown workout logs from History. You keep full control over your data.';
+
+  @override
+  String get privacyPolicyRights => 'Your Rights';
+
+  @override
+  String get privacyPolicyRightsBody =>
+      'You may view, edit, export, or delete all local workout data anytime, or uninstall the app to remove it completely (no account to delete). You may also withdraw consent at the bottom of Settings → Privacy Policy without deleting saved local data. For inquiries or complaints via email, we will review and respond within 15 business days.';
+
+  @override
+  String get privacyPolicyChanges => 'Policy Changes';
+
+  @override
+  String get privacyPolicyChangesBody =>
+      'Updates to this policy will be published both in-app and online with the updated date. Material changes affecting permissions or data practices will prompt for your explicit consent again on launch.';
+
+  @override
+  String get privacyPolicyDeveloper => 'Developer & Contact';
+
+  @override
+  String get privacyPolicyDeveloperBody =>
+      'Developer: Shenzhen Lukai Culture Communication Co., Ltd.\nEmail: lookatmedia@163.com\nRepository: https://github.com/Kaiji-Z/workout-timer';
+
+  @override
+  String get privacyConsentTitle => 'Privacy Policy Notice';
+
+  @override
+  String get privacyConsentIntro =>
+      'Welcome to Workout Timer. Please review these key points before using the app:';
+
+  @override
+  String get privacyConsentBulletOffline =>
+      '• All workout data stays locally on your device. No personal data is collected or uploaded, and no account is required.';
+
+  @override
+  String get privacyConsentBulletNoSdk =>
+      '• No third-party analytics, advertising, or tracking SDKs are included.';
+
+  @override
+  String get privacyConsentBulletPermissions =>
+      '• Notification and background permissions are requested only when you start a workout or configure them in Settings; denying them does not block basic timing.';
+
+  @override
+  String get privacyConsentReadPrefix => 'Please read the full ';
+
+  @override
+  String get privacyConsentReadLink => 'Privacy Policy';
+
+  @override
+  String get privacyConsentReadSuffix =>
+      '. Tapping \"Agree\" means you have read and accepted all terms.';
+
+  @override
+  String get privacyConsentAgree => 'Agree';
+
+  @override
+  String get privacyConsentDecline => 'Disagree';
+
+  @override
+  String get privacyPolicyWithdraw => 'Withdraw Consent';
+
+  @override
+  String get privacyPolicyWithdrawTitle => 'Withdraw Privacy Consent';
+
+  @override
+  String get privacyPolicyWithdrawBody =>
+      'After withdrawing consent, the privacy policy confirmation dialog will appear again and you must agree before continuing. Your locally saved workout data will not be deleted.';
+
+  @override
+  String get privacyPolicyWithdrawConfirm => 'Confirm Withdraw';
 
   @override
   String get settingsLanguage => 'Language';

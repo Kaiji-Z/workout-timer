@@ -772,41 +772,140 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsPrivacyDataStorageBody =>
-      '所有训练数据均存储在您的设备本地（SQLite 数据库），不上传至任何服务器。卸载应用将永久删除所有数据。';
+      '所有训练记录、自定义训练计划、日历安排与应用设置均仅存储在您的设备本地（SQLite 数据库与本地偏好存储），不上传至任何服务器。清除应用数据或卸载应用将彻底删除本地全部数据。';
 
   @override
   String get settingsPrivacyPermissions => '设备权限';
 
   @override
-  String get settingsPrivacyPermNotifications => '• 通知：计时结束提醒';
+  String get settingsPrivacyPermNotifications =>
+      '• 通知（POST_NOTIFICATIONS）：用于休息结束提醒与空闲提醒；仅在点击「开始运动」时申请，拒绝不影响基础计时';
 
   @override
-  String get settingsPrivacyPermVibration => '• 振动：计时结束振动提醒';
+  String get settingsPrivacyPermVibration => '• 振动（VIBRATE）：用于休息结束时的振动提醒';
 
   @override
-  String get settingsPrivacyPermForegroundService => '• 前台服务：后台持续计时';
+  String get settingsPrivacyPermForegroundService =>
+      '• 前台服务（FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE）：用于锁屏或后台运行时保持精确计时';
 
   @override
-  String get settingsPrivacyPermNetwork => '• 网络：仅下载开源健身图片（CC0）';
+  String get settingsPrivacyPermNetwork =>
+      '• 网络（INTERNET）：仅用于按需加载开源健身动作示例图（CC0），核心功能完全离线可用';
 
   @override
-  String get settingsPrivacyPermBatteryExempt => '• 电池优化豁免：防止计时器被系统中断';
+  String get settingsPrivacyPermBoot =>
+      '• 开机启动（RECEIVE_BOOT_COMPLETED）：用于设备重启后恢复计时通知渠道，不用于后台静默拉活';
+
+  @override
+  String get settingsPrivacyPermBatteryExempt =>
+      '• 电池优化豁免（REQUEST_IGNORE_BATTERY_OPTIMIZATIONS）：由您在设置页主动开启，防止系统省电策略中断计时器';
 
   @override
   String get settingsPrivacyThirdParty => '第三方服务';
 
   @override
-  String get settingsPrivacyThirdPartyBody => '本应用不集成任何第三方数据分析、广告或追踪 SDK。';
+  String get settingsPrivacyThirdPartyBody =>
+      '本应用不集成任何第三方数据分析、广告、推送或统计追踪 SDK。所使用的开源组件仅在本地运行，不向外部服务器发送个人数据。';
 
   @override
   String get settingsPrivacyFullPolicy =>
-      '完整隐私政策：\nhttps://kaiji-z.github.io/workout-timer/';
+      '线上完整隐私政策：\nhttps://kaiji-z.github.io/workout-timer/privacy-policy.html';
 
   @override
   String get settingsPrivacyLinkCopied => '隐私政策链接已复制';
 
   @override
   String get settingsCopyLink => '复制链接';
+
+  @override
+  String get privacyPolicyEffectiveDate => '生效日期：2026年12月9日 · 版本：v1.2';
+
+  @override
+  String get privacyPolicyDataCollection => '数据收集';
+
+  @override
+  String get privacyPolicyDataCollectionBody =>
+      '撸铁计时器不收集任何个人信息，无需注册账号即可使用全部功能。我们不会收集姓名、电话、邮箱、设备标识符（IMEI/MAC/OAID/广告标识符）、地理位置或任何行为追踪数据。';
+
+  @override
+  String get privacyPolicyChildren => '儿童隐私';
+
+  @override
+  String get privacyPolicyChildrenBody =>
+      '撸铁计时器适合所有年龄段使用，我们不收集任何用户（包括儿童与未成年人）的个人信息。';
+
+  @override
+  String get privacyPolicyExport => '数据导出';
+
+  @override
+  String get privacyPolicyExportBody =>
+      '您可随时通过「设置 → 导出数据」导出全部训练数据（JSON 格式），也可在历史记录页导出 Markdown 格式训练记录，对数据拥有完全控制权。';
+
+  @override
+  String get privacyPolicyRights => '您的权利';
+
+  @override
+  String get privacyPolicyRightsBody =>
+      '您可随时在应用内查阅、编辑、导出或删除全部本地训练数据，卸载应用即可彻底清除（无账号系统，无需注销）。您也可随时在「设置 → 隐私政策」页面底部撤回同意，撤回不会删除已保存的本地数据。如通过联系邮箱提出咨询或投诉，我们将在 15 个工作日内核查回复。';
+
+  @override
+  String get privacyPolicyChanges => '隐私政策的变更';
+
+  @override
+  String get privacyPolicyChangesBody =>
+      '如本政策发生变更，我们将在应用内和线上页面同步更新并标注更新日期；若涉及权限或数据处理规则的重大变更，将在启动时重新征得您的明确同意。';
+
+  @override
+  String get privacyPolicyDeveloper => '开发者与联系方式';
+
+  @override
+  String get privacyPolicyDeveloperBody =>
+      '开发者：深圳市露凯文化传播有限公司\n联系邮箱：lookatmedia@163.com\n开源仓库：https://github.com/Kaiji-Z/workout-timer';
+
+  @override
+  String get privacyConsentTitle => '隐私政策提示';
+
+  @override
+  String get privacyConsentIntro => '欢迎使用撸铁计时器。使用前请先阅读以下要点：';
+
+  @override
+  String get privacyConsentBulletOffline =>
+      '• 所有训练数据仅存储在您的设备本地，不收集、不上传任何个人信息，无需注册账号。';
+
+  @override
+  String get privacyConsentBulletNoSdk => '• 不集成任何第三方统计、广告或追踪 SDK。';
+
+  @override
+  String get privacyConsentBulletPermissions =>
+      '• 通知与后台保活权限仅在您开始运动或在设置页主动配置时申请，拒绝不影响基础计时。';
+
+  @override
+  String get privacyConsentReadPrefix => '请仔细阅读完整版 ';
+
+  @override
+  String get privacyConsentReadLink => '《隐私政策》';
+
+  @override
+  String get privacyConsentReadSuffix => '，点击「同意」即表示您已阅读并同意全部条款。';
+
+  @override
+  String get privacyConsentAgree => '同意';
+
+  @override
+  String get privacyConsentDecline => '不同意';
+
+  @override
+  String get privacyPolicyWithdraw => '撤回同意';
+
+  @override
+  String get privacyPolicyWithdrawTitle => '撤回隐私政策同意';
+
+  @override
+  String get privacyPolicyWithdrawBody =>
+      '撤回后将重新弹出隐私政策确认窗口，再次同意前无法继续使用本应用。您已保存在本地的训练数据不会被删除。';
+
+  @override
+  String get privacyPolicyWithdrawConfirm => '确认撤回';
 
   @override
   String get settingsLanguage => '语言';

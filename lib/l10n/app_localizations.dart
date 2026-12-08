@@ -1425,7 +1425,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrivacyDataStorageBody.
   ///
   /// In zh, this message translates to:
-  /// **'所有训练数据均存储在您的设备本地（SQLite 数据库），不上传至任何服务器。卸载应用将永久删除所有数据。'**
+  /// **'所有训练记录、自定义训练计划、日历安排与应用设置均仅存储在您的设备本地（SQLite 数据库与本地偏好存储），不上传至任何服务器。清除应用数据或卸载应用将彻底删除本地全部数据。'**
   String get settingsPrivacyDataStorageBody;
 
   /// No description provided for @settingsPrivacyPermissions.
@@ -1437,31 +1437,37 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrivacyPermNotifications.
   ///
   /// In zh, this message translates to:
-  /// **'• 通知：计时结束提醒'**
+  /// **'• 通知（POST_NOTIFICATIONS）：用于休息结束提醒与空闲提醒；仅在点击「开始运动」时申请，拒绝不影响基础计时'**
   String get settingsPrivacyPermNotifications;
 
   /// No description provided for @settingsPrivacyPermVibration.
   ///
   /// In zh, this message translates to:
-  /// **'• 振动：计时结束振动提醒'**
+  /// **'• 振动（VIBRATE）：用于休息结束时的振动提醒'**
   String get settingsPrivacyPermVibration;
 
   /// No description provided for @settingsPrivacyPermForegroundService.
   ///
   /// In zh, this message translates to:
-  /// **'• 前台服务：后台持续计时'**
+  /// **'• 前台服务（FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE）：用于锁屏或后台运行时保持精确计时'**
   String get settingsPrivacyPermForegroundService;
 
   /// No description provided for @settingsPrivacyPermNetwork.
   ///
   /// In zh, this message translates to:
-  /// **'• 网络：仅下载开源健身图片（CC0）'**
+  /// **'• 网络（INTERNET）：仅用于按需加载开源健身动作示例图（CC0），核心功能完全离线可用'**
   String get settingsPrivacyPermNetwork;
+
+  /// No description provided for @settingsPrivacyPermBoot.
+  ///
+  /// In zh, this message translates to:
+  /// **'• 开机启动（RECEIVE_BOOT_COMPLETED）：用于设备重启后恢复计时通知渠道，不用于后台静默拉活'**
+  String get settingsPrivacyPermBoot;
 
   /// No description provided for @settingsPrivacyPermBatteryExempt.
   ///
   /// In zh, this message translates to:
-  /// **'• 电池优化豁免：防止计时器被系统中断'**
+  /// **'• 电池优化豁免（REQUEST_IGNORE_BATTERY_OPTIMIZATIONS）：由您在设置页主动开启，防止系统省电策略中断计时器'**
   String get settingsPrivacyPermBatteryExempt;
 
   /// No description provided for @settingsPrivacyThirdParty.
@@ -1473,13 +1479,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrivacyThirdPartyBody.
   ///
   /// In zh, this message translates to:
-  /// **'本应用不集成任何第三方数据分析、广告或追踪 SDK。'**
+  /// **'本应用不集成任何第三方数据分析、广告、推送或统计追踪 SDK。所使用的开源组件仅在本地运行，不向外部服务器发送个人数据。'**
   String get settingsPrivacyThirdPartyBody;
 
   /// No description provided for @settingsPrivacyFullPolicy.
   ///
   /// In zh, this message translates to:
-  /// **'完整隐私政策：\nhttps://kaiji-z.github.io/workout-timer/'**
+  /// **'线上完整隐私政策：\nhttps://kaiji-z.github.io/workout-timer/privacy-policy.html'**
   String get settingsPrivacyFullPolicy;
 
   /// No description provided for @settingsPrivacyLinkCopied.
@@ -1493,6 +1499,168 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'复制链接'**
   String get settingsCopyLink;
+
+  /// No description provided for @privacyPolicyEffectiveDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'生效日期：2026年12月9日 · 版本：v1.2'**
+  String get privacyPolicyEffectiveDate;
+
+  /// No description provided for @privacyPolicyDataCollection.
+  ///
+  /// In zh, this message translates to:
+  /// **'数据收集'**
+  String get privacyPolicyDataCollection;
+
+  /// No description provided for @privacyPolicyDataCollectionBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'撸铁计时器不收集任何个人信息，无需注册账号即可使用全部功能。我们不会收集姓名、电话、邮箱、设备标识符（IMEI/MAC/OAID/广告标识符）、地理位置或任何行为追踪数据。'**
+  String get privacyPolicyDataCollectionBody;
+
+  /// No description provided for @privacyPolicyChildren.
+  ///
+  /// In zh, this message translates to:
+  /// **'儿童隐私'**
+  String get privacyPolicyChildren;
+
+  /// No description provided for @privacyPolicyChildrenBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'撸铁计时器适合所有年龄段使用，我们不收集任何用户（包括儿童与未成年人）的个人信息。'**
+  String get privacyPolicyChildrenBody;
+
+  /// No description provided for @privacyPolicyExport.
+  ///
+  /// In zh, this message translates to:
+  /// **'数据导出'**
+  String get privacyPolicyExport;
+
+  /// No description provided for @privacyPolicyExportBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'您可随时通过「设置 → 导出数据」导出全部训练数据（JSON 格式），也可在历史记录页导出 Markdown 格式训练记录，对数据拥有完全控制权。'**
+  String get privacyPolicyExportBody;
+
+  /// No description provided for @privacyPolicyRights.
+  ///
+  /// In zh, this message translates to:
+  /// **'您的权利'**
+  String get privacyPolicyRights;
+
+  /// No description provided for @privacyPolicyRightsBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'您可随时在应用内查阅、编辑、导出或删除全部本地训练数据，卸载应用即可彻底清除（无账号系统，无需注销）。您也可随时在「设置 → 隐私政策」页面底部撤回同意，撤回不会删除已保存的本地数据。如通过联系邮箱提出咨询或投诉，我们将在 15 个工作日内核查回复。'**
+  String get privacyPolicyRightsBody;
+
+  /// No description provided for @privacyPolicyChanges.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐私政策的变更'**
+  String get privacyPolicyChanges;
+
+  /// No description provided for @privacyPolicyChangesBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'如本政策发生变更，我们将在应用内和线上页面同步更新并标注更新日期；若涉及权限或数据处理规则的重大变更，将在启动时重新征得您的明确同意。'**
+  String get privacyPolicyChangesBody;
+
+  /// No description provided for @privacyPolicyDeveloper.
+  ///
+  /// In zh, this message translates to:
+  /// **'开发者与联系方式'**
+  String get privacyPolicyDeveloper;
+
+  /// No description provided for @privacyPolicyDeveloperBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'开发者：深圳市露凯文化传播有限公司\n联系邮箱：lookatmedia@163.com\n开源仓库：https://github.com/Kaiji-Z/workout-timer'**
+  String get privacyPolicyDeveloperBody;
+
+  /// No description provided for @privacyConsentTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐私政策提示'**
+  String get privacyConsentTitle;
+
+  /// No description provided for @privacyConsentIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'欢迎使用撸铁计时器。使用前请先阅读以下要点：'**
+  String get privacyConsentIntro;
+
+  /// No description provided for @privacyConsentBulletOffline.
+  ///
+  /// In zh, this message translates to:
+  /// **'• 所有训练数据仅存储在您的设备本地，不收集、不上传任何个人信息，无需注册账号。'**
+  String get privacyConsentBulletOffline;
+
+  /// No description provided for @privacyConsentBulletNoSdk.
+  ///
+  /// In zh, this message translates to:
+  /// **'• 不集成任何第三方统计、广告或追踪 SDK。'**
+  String get privacyConsentBulletNoSdk;
+
+  /// No description provided for @privacyConsentBulletPermissions.
+  ///
+  /// In zh, this message translates to:
+  /// **'• 通知与后台保活权限仅在您开始运动或在设置页主动配置时申请，拒绝不影响基础计时。'**
+  String get privacyConsentBulletPermissions;
+
+  /// No description provided for @privacyConsentReadPrefix.
+  ///
+  /// In zh, this message translates to:
+  /// **'请仔细阅读完整版 '**
+  String get privacyConsentReadPrefix;
+
+  /// No description provided for @privacyConsentReadLink.
+  ///
+  /// In zh, this message translates to:
+  /// **'《隐私政策》'**
+  String get privacyConsentReadLink;
+
+  /// No description provided for @privacyConsentReadSuffix.
+  ///
+  /// In zh, this message translates to:
+  /// **'，点击「同意」即表示您已阅读并同意全部条款。'**
+  String get privacyConsentReadSuffix;
+
+  /// No description provided for @privacyConsentAgree.
+  ///
+  /// In zh, this message translates to:
+  /// **'同意'**
+  String get privacyConsentAgree;
+
+  /// No description provided for @privacyConsentDecline.
+  ///
+  /// In zh, this message translates to:
+  /// **'不同意'**
+  String get privacyConsentDecline;
+
+  /// No description provided for @privacyPolicyWithdraw.
+  ///
+  /// In zh, this message translates to:
+  /// **'撤回同意'**
+  String get privacyPolicyWithdraw;
+
+  /// No description provided for @privacyPolicyWithdrawTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'撤回隐私政策同意'**
+  String get privacyPolicyWithdrawTitle;
+
+  /// No description provided for @privacyPolicyWithdrawBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'撤回后将重新弹出隐私政策确认窗口，再次同意前无法继续使用本应用。您已保存在本地的训练数据不会被删除。'**
+  String get privacyPolicyWithdrawBody;
+
+  /// No description provided for @privacyPolicyWithdrawConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认撤回'**
+  String get privacyPolicyWithdrawConfirm;
 
   /// No description provided for @settingsLanguage.
   ///
