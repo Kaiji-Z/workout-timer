@@ -49,7 +49,9 @@ class _PrivacyConsentDialogState extends State<_PrivacyConsentDialog> {
 
   void _openFullPolicy() {
     Navigator.of(context).push(
-      FadeUpPageRoute(page: const PrivacyPolicyScreen(allowWithdraw: false)),
+      FadeUpPageRoute<void>(
+        page: const PrivacyPolicyScreen(allowWithdraw: false),
+      ),
     );
   }
 
@@ -151,9 +153,7 @@ class _PrivacyConsentDialogState extends State<_PrivacyConsentDialog> {
                 ),
                 const SizedBox(height: AppDimensions.spacingMd),
                 Text(
-                  '${l10n.privacyConsentReadPrefix}'
-                  '${l10n.privacyConsentReadLink}'
-                  '${l10n.privacyConsentReadSuffix}',
+                  l10n.privacyConsentReadSentence,
                   style: context.bodySmall.copyWith(
                     color: theme.secondaryTextColor,
                     height: 1.55,
@@ -175,7 +175,7 @@ class _PrivacyConsentDialogState extends State<_PrivacyConsentDialog> {
                     ),
                     icon: const Icon(Icons.description_outlined, size: 18),
                     label: Text(
-                      l10n.privacyConsentReadLink,
+                      l10n.privacyConsentReadButton,
                       style: context.labelLarge.copyWith(
                         color: theme.accentColor,
                         decoration: TextDecoration.underline,
