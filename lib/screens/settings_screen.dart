@@ -9,6 +9,7 @@ import '../services/battery_optimization_service.dart';
 import '../services/workout_repository.dart';
 import '../services/notification_sound_service.dart';
 import '../services/data_transfer_service.dart';
+import '../widgets/privacy_consent_dialog.dart';
 import '../widgets/settings_widgets.dart';
 import '../theme/theme_provider.dart';
 import '../theme/app_theme.dart';
@@ -17,6 +18,7 @@ import '../l10n/context_l10n.dart';
 import '../providers/locale_provider.dart';
 import '../utils/dimensions.dart';
 import '../animations/page_transitions.dart';
+import 'privacy_policy_screen.dart';
 import 'user_preferences_screen.dart';
 import '../theme/build_context_text_styles.dart';
 
@@ -709,7 +711,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       Icons.chevron_right,
                       color: theme.secondaryTextColor,
                     ),
-                    onTap: () => showPrivacyPolicyDialog(context, theme),
+                    onTap: () => _openPrivacyPolicy(context),
                   ),
                   Divider(color: theme.dividerColor, height: 1),
                   ListTile(
@@ -771,6 +773,15 @@ class _SettingsScreenState extends State<SettingsScreen>
         ),
       ),
     );
+  }
+
+  Future<void> _openPrivacyPolicy(BuildContext context) async {
+    final withdrawn = await Navigator.of(context).push<bool>(
+      FadeUpPageRoute(page: const PrivacyPolicyScreen(allowWithdraw: true)),
+    );
+    if (withdrawn == true && context.mounted) {
+      await showPrivacyConsentDialog(context);
+    }
   }
 
   Future<void> _exportData(AppThemeData theme) async {

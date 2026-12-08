@@ -22,9 +22,11 @@ import 'theme/theme_provider.dart';
 import 'theme/app_theme.dart';
 import 'utils/dimensions.dart';
 import 'services/notification_service.dart';
+import 'services/privacy_consent_service.dart';
 import 'services/error_reporter_service.dart';
 import 'services/exercise_service.dart';
 import 'services/timer_service.dart';
+import 'widgets/privacy_consent_dialog.dart';
 import 'animations/page_transitions.dart';
 
 void main() async {
@@ -229,8 +231,19 @@ class _MainNavigationState extends State<MainNavigation> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _maybeShowOnboarding();
+      _runFirstLaunchGates();
     });
+  }
+
+  /// 首启串行门禁：先征得隐私政策同意，再展示三页轮播引导。
+  /// 未同意隐私政策时不得进入引导页，也不写入任何首启标记。
+  Future<void> _runFirstLaunchGates() async {
+    if (!await PrivacyConsent.isAccepted()) {
+      if (!mounted) return;
+      final accepted = await showPrivacyConsentDialog(context);
+      if (!accepted || !mounted) return;
+    }
+    await _maybeShowOnboarding();
   }
 
   /// 首次启动弹出三页轮播引导；`onboarding_done` 由引导页置位。
