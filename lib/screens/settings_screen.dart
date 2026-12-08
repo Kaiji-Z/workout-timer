@@ -23,7 +23,10 @@ import 'user_preferences_screen.dart';
 import '../theme/build_context_text_styles.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  /// 测试可注入替身；生产缺省用真实服务（与 Provider 的构造注入约定同构）。
+  final DataTransferService? dataTransferService;
+
+  const SettingsScreen({super.key, this.dataTransferService});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -33,7 +36,8 @@ class _SettingsScreenState extends State<SettingsScreen>
     with WidgetsBindingObserver {
   final WorkoutRepository _repository = WorkoutRepository();
   final NotificationSoundService _soundService = NotificationSoundService();
-  final DataTransferService _dataTransferService = DataTransferService();
+  late final DataTransferService _dataTransferService =
+      widget.dataTransferService ?? DataTransferService();
   late SharedPreferences _prefs;
 
   bool _soundEnabled = true;
