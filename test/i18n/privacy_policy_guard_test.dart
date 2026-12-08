@@ -86,6 +86,44 @@ void main() {
     }
   });
 
+  test('线上隐私政策与应用内全文逐段同一措辞', () {
+    // OPPO 等商店要求「隐私政策网址内容必须与 APP 内政策完全一致」，
+    // 审核会逐段比对。这里要求应用内每一段正文原样出现在线上页面里。
+    final html = File('docs/privacy_policy.html').readAsStringSync();
+
+    final paragraphs = <String>[
+      zh['settingsPrivacyHeadline'] as String,
+      zh['privacyPolicyDataCollectionBody'] as String,
+      zh['settingsPrivacyDataStorageBody'] as String,
+      zh['settingsPrivacyPermNotifications'] as String,
+      zh['settingsPrivacyPermVibration'] as String,
+      zh['settingsPrivacyPermForegroundService'] as String,
+      zh['settingsPrivacyPermNetwork'] as String,
+      zh['settingsPrivacyPermBoot'] as String,
+      zh['settingsPrivacyPermBatteryExempt'] as String,
+      zh['settingsPrivacyThirdPartyBody'] as String,
+      zh['privacyPolicyChildrenBody'] as String,
+      zh['privacyPolicyExportBody'] as String,
+      zh['privacyPolicyRightsBody'] as String,
+      zh['privacyPolicyChangesBody'] as String,
+    ];
+    for (final paragraph in paragraphs) {
+      // 应用内权限条目带「• 」项目符号，线上页面用 <li>，比对时去掉。
+      final text = paragraph.replaceFirst(RegExp(r'^• '), '');
+      expect(html, contains(text), reason: '线上隐私政策缺少应用内的这一段（措辞必须逐字一致）：$text');
+    }
+
+    // 开发者信息三行分别比对。
+    final developer = (zh['privacyPolicyDeveloperBody'] as String).split('\n');
+    expect(developer, hasLength(3));
+    for (final line in developer) {
+      expect(html, contains(line.split('：').last));
+    }
+
+    // 生效日期与版本号两边同步。
+    expect(html, contains(zh['privacyPolicyEffectiveDate'] as String));
+  });
+
   test('应用内隐私政策链接直指线上政策页', () {
     const url = 'https://kaiji-z.github.io/workout-timer/privacy-policy.html';
     expect(zh['settingsPrivacyFullPolicy'], contains(url));
