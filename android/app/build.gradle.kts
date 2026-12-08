@@ -15,6 +15,18 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+// 从 pubspec 三段式版本 X.Y.Z 自动推导递增的 versionCode（例：1.6.0 → 10600），
+// 保持 pubspec 不带 +buildNumber 后缀的同时满足各应用商店版本更新递增的要求。
+fun deriveVersionCode(versionName: String, fallback: Int): Int {
+    val parts = versionName.split('.').mapNotNull { it.toIntOrNull() }
+    if (parts.size != 3) return fallback
+    val (major, minor, patch) = parts
+    require(minor in 0..99 && patch in 0..99) {
+        "minor/patch must be 0..99 to preserve monotonic versionCode: $versionName"
+    }
+    return major * 10000 + minor * 100 + patch
+}
+
 android {
     namespace = "com.kaiji.workouttimer"
     compileSdk = flutter.compileSdkVersion
@@ -34,7 +46,7 @@ android {
         applicationId = "com.kaiji.workouttimer"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        versionCode = flutter.versionCode
+        versionCode = deriveVersionCode(flutter.versionName, flutter.versionCode)
         versionName = flutter.versionName
     }
 
