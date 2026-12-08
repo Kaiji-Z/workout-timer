@@ -12,6 +12,7 @@ import 'package:workout_timer/providers/plan_provider.dart';
 import 'package:workout_timer/screens/plan_screen.dart';
 import 'package:workout_timer/screens/timer_screen.dart';
 import 'package:workout_timer/services/database_helper.dart';
+import 'package:workout_timer/services/notification_service.dart';
 import 'package:workout_timer/theme/theme_provider.dart';
 import 'package:workout_timer/widgets/plan_detail_sheet.dart';
 import 'package:workout_timer/widgets/set_record_dialog.dart';
@@ -32,12 +33,18 @@ void main() {
   setUp(() {
     // 测试不经过生产 main()，DI 注册表必须手动装配。
     ServiceLocator.setup();
+    // 跳过 Android 13+ 系统通知权限弹窗（WidgetTester 无法点击系统弹窗，
+    // 权限申请时机已由 test/widgets/training_widget_permission_test.dart 覆盖）。
+    ServiceLocator.register<NotificationService>(
+      _NoOpPermissionNotificationService(),
+    );
   });
 
   /// 每个用例独立内存库 + 固定偏好，保证确定性。
   Future<void> pumpApp(WidgetTester tester) async {
     await DatabaseHelper.resetForTesting();
     final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('app_locale', 'zh');
     await prefs.setBool('privacy_policy_accepted', true);
     await prefs.setBool('onboarding_done', true);
     await prefs.setBool('plan_selector_opened', true);
@@ -207,4 +214,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
   });
+}
+
+class _NoOpPermissionNotificationService extends NotificationService {
+  @override
+  Future<void> requestPermissions() async {}
 }
