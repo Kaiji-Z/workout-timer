@@ -16,87 +16,63 @@
     .summary { background: #E8EAF6; border-radius: 8px; padding: 16px; margin: 16px 0; }
     .summary strong { color: var(--accent); }
     .update-date { color: var(--secondary); font-size: 14px; margin-bottom: 24px; }
-    .contact { background: #FFF3E0; border-radius: 8px; padding: 16px; margin-top: 24px; }
     footer { text-align: center; color: var(--secondary); font-size: 13px; margin-top: 48px; padding-top: 16px; border-top: 1px solid #E0E0E0; }
   </style>
 </head>
 <body>
 
+<!-- 本页各章节措辞与应用内隐私政策全文（lib/l10n/app_zh.arb 的 privacyPolicy* 与
+     settingsPrivacy* 键）逐段保持一致：应用商店审核会比对线上政策与应用内政策，
+     改任何一边都必须同步另一边（一致性由 test/i18n/privacy_policy_guard_test.dart 守护）。 -->
+
 <h1>撸铁计时器 隐私政策</h1>
-<p class="update-date">生效日期：2026年12月9日 &nbsp;|&nbsp; 更新日期：2026年12月9日 &nbsp;|&nbsp; 版本：v1.2</p>
+<p class="update-date">生效日期：2026年12月9日 · 版本：v1.2</p>
 
 <div class="summary">
-  <strong>一句话总结：</strong>撸铁计时器由深圳市露凯文化传播有限公司开发和运营，不收集、不上传、不分享任何个人数据。你的训练数据只存储在你自己的手机上。
+  <strong>撸铁计时器不收集任何个人信息。</strong>
 </div>
 
 <h2>1. 数据收集</h2>
-<p>撸铁计时器 <strong>不收集任何个人信息</strong>，无需注册账号即可使用全部功能。具体而言，我们不会收集：</p>
-<ul>
-  <li>姓名、电话、邮箱等身份信息</li>
-  <li>设备标识符（IMEI、MAC 地址、OAID、广告标识符等）</li>
-  <li>地理位置信息</li>
-  <li>网络活动或浏览记录</li>
-  <li>健身数据的云端备份</li>
-  <li>任何形式的用户行为追踪或分析数据</li>
-</ul>
+<p>撸铁计时器不收集任何个人信息，无需注册账号即可使用全部功能。我们不会收集姓名、电话、邮箱、设备标识符（IMEI/MAC/OAID/广告标识符）、地理位置或任何行为追踪数据。</p>
 
 <h2>2. 数据存储</h2>
-<p>所有数据均存储在您设备的本地数据库（SQLite）和本地偏好存储中，包括：</p>
-<ul>
-  <li>训练记录（组数、重量、时长）</li>
-  <li>自定义训练计划</li>
-  <li>日历计划安排</li>
-  <li>应用设置（主题、声音、语言偏好）</li>
-</ul>
-<p>这些数据<strong>不会离开您的设备</strong>。清除应用数据或卸载应用后，本地数据将被彻底删除。</p>
+<p>所有训练记录、自定义训练计划、日历安排与应用设置均仅存储在您的设备本地（SQLite 数据库与本地偏好存储），不上传至任何服务器。清除应用数据或卸载应用将彻底删除本地全部数据。</p>
 
-<h2>3. 权限说明</h2>
-<p>应用仅在需要时申请以下设备权限，以确保核心功能正常运行：</p>
+<h2>3. 设备权限</h2>
+<p>应用仅在需要时申请以下设备权限：</p>
 <ul>
-  <li><strong>通知（POST_NOTIFICATIONS）</strong>：用于休息倒计时结束提醒与训练中空闲提醒；仅在您点击「开始运动」时申请，拒绝不影响基础计时</li>
-  <li><strong>振动（VIBRATE）</strong>：用于休息结束时的振动提醒</li>
-  <li><strong>前台服务（FOREGROUND_SERVICE）</strong>：用于锁屏或切换后台后继续计时，确保后台持续运行不中断</li>
-  <li><strong>前台特殊服务（FOREGROUND_SERVICE_SPECIAL_USE）</strong>：计时器作为特殊前台服务运行，确保后台精确计时</li>
-  <li><strong>网络（INTERNET）</strong>：仅用于按需加载开源健身动作示例图（来自公开的 CC0 图库）。核心计时、计划与记录功能完全离线可用，无需联网</li>
-  <li><strong>开机启动（RECEIVE_BOOT_COMPLETED）</strong>：用于设备重启后恢复计时通知渠道，不用于后台静默拉活</li>
-  <li><strong>电池优化豁免（REQUEST_IGNORE_BATTERY_OPTIMIZATIONS）</strong>：由您在设置页主动开启，用于防止系统省电策略中断后台计时器运行</li>
+  <li>通知（POST_NOTIFICATIONS）：用于休息结束提醒与空闲提醒；仅在点击「开始运动」时申请，拒绝不影响基础计时</li>
+  <li>振动（VIBRATE）：用于休息结束时的振动提醒</li>
+  <li>前台服务（FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE）：用于锁屏或后台运行时保持精确计时</li>
+  <li>网络（INTERNET）：仅用于按需加载开源健身动作示例图（CC0），核心功能完全离线可用</li>
+  <li>开机启动（RECEIVE_BOOT_COMPLETED）：用于设备重启后恢复计时通知渠道，不用于后台静默拉活</li>
+  <li>电池优化豁免（REQUEST_IGNORE_BATTERY_OPTIMIZATIONS）：由您在设置页主动开启，防止系统省电策略中断计时器</li>
 </ul>
 
 <h2>4. 第三方服务</h2>
-<p>撸铁计时器 <strong>不集成任何第三方数据分析、广告、推送或统计追踪 SDK</strong>。</p>
-<p>应用使用的开源库仅限于本地功能（数据存储、图表渲染、本地通知），均不涉及个人数据上报。</p>
+<p>本应用不集成任何第三方数据分析、广告、推送或统计追踪 SDK。所使用的开源组件仅在本地运行，不向外部服务器发送个人数据。</p>
 
 <h2>5. 儿童隐私</h2>
-<p>撸铁计时器适合所有年龄段使用。我们不收集任何用户（包括儿童与未成年人）的个人信息。</p>
+<p>撸铁计时器适合所有年龄段使用，我们不收集任何用户（包括儿童与未成年人）的个人信息。</p>
 
 <h2>6. 数据导出</h2>
-<p>用户可随时通过应用内「设置 → 导出数据」功能导出全部训练数据（JSON 格式），也可在历史记录页导出 Markdown 格式训练记录。用户对自己的数据拥有完全控制权。</p>
+<p>您可随时通过「设置 → 导出数据」导出全部训练数据（JSON 格式），也可在历史记录页导出 Markdown 格式训练记录，对数据拥有完全控制权。</p>
 
 <h2>7. 您的权利</h2>
-<p>您对存储在本地的训练数据及隐私授权享有完全控制权：</p>
-<ul>
-  <li><strong>查阅与更正</strong>：您可随时在应用内查阅、编辑或删除任意训练计划与历史记录。</li>
-  <li><strong>导出与删除</strong>：您可随时导出全部本地数据；清除应用数据或卸载应用即可彻底删除所有本地数据（本应用无账号系统，无需注销账号）。</li>
-  <li><strong>撤回同意</strong>：您可随时在应用内「设置 → 隐私政策」页面底部点击「撤回同意」，撤回后将重新征求您的同意且不会删除已保存的本地训练数据。</li>
-  <li><strong>响应时限</strong>：如您通过下方联系方式提出隐私咨询、投诉或其他权利请求，我们将在收到请求后 15 个工作日内核查并回复处理。</li>
-</ul>
+<p>您可随时在应用内查阅、编辑、导出或删除全部本地训练数据，卸载应用即可彻底清除（无账号系统，无需注销）。您也可随时在「设置 → 隐私政策」页面底部撤回同意，撤回不会删除已保存的本地数据。如通过联系邮箱提出咨询或投诉，我们将在 15 个工作日内核查回复。</p>
 
 <h2>8. 隐私政策的变更</h2>
-<p>如本政策发生变更，我们会在此页面与应用内同步更新并标注更新日期。若涉及权限或数据处理规则的重大变更，将在应用启动时重新弹窗征得您的明确同意。</p>
+<p>如本政策发生变更，我们将在应用内和线上页面同步更新并标注更新日期；若涉及权限或数据处理规则的重大变更，将在启动时重新征得您的明确同意。</p>
 
-<h2>9. 开源许可</h2>
-<p>撸铁计时器是开源软件，源代码公开于 <a href="https://github.com/Kaiji-Z/workout-timer" target="_blank">GitHub</a>，任何人都可以审查其数据处理逻辑。</p>
-
-<div class="contact">
-  <strong>开发者信息与联系我们</strong><br>
+<h2>9. 开发者与联系方式</h2>
+<p>
   开发者：深圳市露凯文化传播有限公司<br>
-  联系邮箱：lookatmedia@163.com<br>
-  问题反馈：<a href="https://github.com/Kaiji-Z/workout-timer/issues" target="_blank">GitHub Issues</a>
-</div>
+  联系邮箱：<a href="mailto:lookatmedia@163.com">lookatmedia@163.com</a><br>
+  开源仓库：<a href="https://github.com/Kaiji-Z/workout-timer" target="_blank" rel="noopener">https://github.com/Kaiji-Z/workout-timer</a>
+</p>
 
 <footer>
-  &copy; 2026 深圳市露凯文化传播有限公司 · 撸铁计时器 &nbsp;|&nbsp; MIT License &nbsp;|&nbsp;
-  <a href="https://github.com/Kaiji-Z/workout-timer" target="_blank">GitHub</a>
+  &copy; 2026 深圳市露凯文化传播有限公司 · 撸铁计时器 &nbsp;|&nbsp; MIT License
 </footer>
 
 </body>
