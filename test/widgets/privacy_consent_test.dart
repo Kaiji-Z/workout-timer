@@ -189,7 +189,8 @@ void main() {
     expect(withdrawButton, findsNothing);
 
     // 返回后仍停在隐私弹窗，不能借此绕过同意。
-    await tester.pageBack();
+    // 中文 locale 下 BackButton tooltip 是「返回」，不能用硬编码 'Back' 的 pageBack()。
+    await tester.tap(find.byType(BackButton));
     await tester.pump();
     await pumpFrames(tester);
     expect(agreeButton, findsOneWidget);
