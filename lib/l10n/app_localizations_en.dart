@@ -904,14 +904,11 @@ class AppLocalizationsEn extends AppLocalizations {
       '• Notification and background permissions are requested only when you start a workout or configure them in Settings; denying them does not block basic timing.';
 
   @override
-  String get privacyConsentReadPrefix => 'Please read the full ';
+  String get privacyConsentReadSentence =>
+      'Please read the full Privacy Policy. Tapping \"Agree\" means you have read and accepted all terms.';
 
   @override
-  String get privacyConsentReadLink => 'Privacy Policy';
-
-  @override
-  String get privacyConsentReadSuffix =>
-      '. Tapping \"Agree\" means you have read and accepted all terms.';
+  String get privacyConsentReadButton => 'Read the full Privacy Policy';
 
   @override
   String get privacyConsentAgree => 'Agree';

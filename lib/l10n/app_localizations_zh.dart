@@ -880,13 +880,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '• 通知与后台保活权限仅在您开始运动或在设置页主动配置时申请，拒绝不影响基础计时。';
 
   @override
-  String get privacyConsentReadPrefix => '请仔细阅读完整版 ';
+  String get privacyConsentReadSentence =>
+      '请仔细阅读完整版《隐私政策》，点击「同意」即表示您已阅读并同意全部条款。';
 
   @override
-  String get privacyConsentReadLink => '《隐私政策》';
-
-  @override
-  String get privacyConsentReadSuffix => '，点击「同意」即表示您已阅读并同意全部条款。';
+  String get privacyConsentReadButton => '查看隐私政策全文';
 
   @override
   String get privacyConsentAgree => '同意';

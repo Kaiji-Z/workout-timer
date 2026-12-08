@@ -1608,23 +1608,17 @@ abstract class AppLocalizations {
   /// **'• 通知与后台保活权限仅在您开始运动或在设置页主动配置时申请，拒绝不影响基础计时。'**
   String get privacyConsentBulletPermissions;
 
-  /// No description provided for @privacyConsentReadPrefix.
+  /// No description provided for @privacyConsentReadSentence.
   ///
   /// In zh, this message translates to:
-  /// **'请仔细阅读完整版 '**
-  String get privacyConsentReadPrefix;
+  /// **'请仔细阅读完整版《隐私政策》，点击「同意」即表示您已阅读并同意全部条款。'**
+  String get privacyConsentReadSentence;
 
-  /// No description provided for @privacyConsentReadLink.
+  /// No description provided for @privacyConsentReadButton.
   ///
   /// In zh, this message translates to:
-  /// **'《隐私政策》'**
-  String get privacyConsentReadLink;
-
-  /// No description provided for @privacyConsentReadSuffix.
-  ///
-  /// In zh, this message translates to:
-  /// **'，点击「同意」即表示您已阅读并同意全部条款。'**
-  String get privacyConsentReadSuffix;
+  /// **'查看隐私政策全文'**
+  String get privacyConsentReadButton;
 
   /// No description provided for @privacyConsentAgree.
   ///
