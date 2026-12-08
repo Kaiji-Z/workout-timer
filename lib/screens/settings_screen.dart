@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ import '../theme/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/context_l10n.dart';
 import '../providers/locale_provider.dart';
+import '../providers/plan_provider.dart';
 import '../utils/dimensions.dart';
 import '../animations/page_transitions.dart';
 import 'privacy_policy_screen.dart';
@@ -917,6 +919,10 @@ class _SettingsScreenState extends State<SettingsScreen>
       Navigator.pop(context); // 关闭加载提示
 
       if (count > 0) {
+        // 导入是全量替换库内数据：内存里镜像数据库的计划与日历必须跟着重载，
+        // 否则恢复备份后要重启应用才能看到计划、日历和「今日计划」。
+        // 历史与统计页进入时会自行重载记录，无需在此处理。
+        unawaited(context.read<PlanProvider>().loadPlans());
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l10n.settingsImportSuccess(count))),
         );
