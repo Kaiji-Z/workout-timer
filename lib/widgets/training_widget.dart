@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../l10n/context_l10n.dart';
@@ -221,11 +223,35 @@ class _TrainingWidgetState extends State<TrainingWidget>
     AppThemeData theme,
     TrainingProgressProvider progressProvider,
   ) {
-    return Center(child: _buildTimerDisplay(training, theme));
+    // 计时环尺寸默认按屏宽算；矮屏（如 18:9）剩余高度不够时按高度收缩，
+    // 否则圆会上下溢出，压住标题和下方控件。
+    return LayoutBuilder(
+      builder: (context, constraints) => Center(
+        child: _buildTimerDisplay(
+          training,
+          theme,
+          _fittedTimerSize(constraints.maxHeight),
+        ),
+      ),
+    );
+  }
+
+  /// 可用高度内放得下的计时环尺寸。
+  ///
+  /// 画笔以盒子宽度为直径画圆，呼吸动画峰值再放大 1.5%，所以直径要留出
+  /// 这点余量；高度无界时退回按屏宽算。
+  double _fittedTimerSize(double maxHeight) {
+    final byWidth = AppDimensions.timerSize(context);
+    if (!maxHeight.isFinite) return byWidth;
+    return min(byWidth, maxHeight / 1.015);
   }
 
   /// 计时器显示 — 完成状态使用奖牌动画
-  Widget _buildTimerDisplay(TrainingProvider training, AppThemeData theme) {
+  Widget _buildTimerDisplay(
+    TrainingProvider training,
+    AppThemeData theme,
+    double size,
+  ) {
     // 完成状态： 奖牌变形动画
     // 奖牌圆盘直径 = timerSize（与计时器圆环等大），
     // SVG 的缎带/花环会溢出 SizedBox 但通过 Clip.none 显示。
@@ -234,7 +260,7 @@ class _TrainingWidgetState extends State<TrainingWidget>
         child: CompletedMedalDisplay(
           sessionDuration: training.sessionDuration,
           theme: theme,
-          size: AppDimensions.timerSize(context),
+          size: size,
         ),
       );
     }
@@ -246,7 +272,7 @@ class _TrainingWidgetState extends State<TrainingWidget>
           seconds: training.restRemaining,
           label: context.l10n.trainingRestCountdown,
           theme: theme,
-          size: AppDimensions.timerSize(context),
+          size: size,
           sessionDuration: training.sessionDuration,
           countdownProgress: training.restDuration > 0
               ? training.restRemaining / training.restDuration
@@ -262,7 +288,7 @@ class _TrainingWidgetState extends State<TrainingWidget>
           seconds: training.sessionDuration,
           label: context.l10n.trainingExercising,
           theme: theme,
-          size: AppDimensions.timerSize(context),
+          size: size,
           sessionDuration: training.sessionDuration,
           countdownProgress: 1.0,
         ),
@@ -275,7 +301,7 @@ class _TrainingWidgetState extends State<TrainingWidget>
         seconds: training.restDuration,
         label: context.l10n.trainingRestDuration,
         theme: theme,
-        size: AppDimensions.timerSize(context),
+        size: size,
         sessionDuration: 0,
         countdownProgress: 1.0,
       ),
